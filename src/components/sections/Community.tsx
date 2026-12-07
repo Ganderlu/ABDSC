@@ -142,7 +142,7 @@ export default function Community() {
             <Reveal delay={0.26}>
               <Box
                 component="a"
-                href="#register"
+                href="/register-your-school"
                 sx={{
                   display: "inline-flex",
                   alignItems: "center",

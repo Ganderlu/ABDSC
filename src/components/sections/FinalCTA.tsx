@@ -112,6 +112,7 @@ export default function FinalCTA() {
                 <PrimaryButton
                   showArrow
                   size="large"
+                  href="/register-your-school"
                   sx={{
                     px: 5,
                     py: 2,

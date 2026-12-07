@@ -53,7 +53,7 @@ export default function About() {
             <Reveal delay={0.16}>
               <Box
                 component="a"
-                href="#how-it-works"
+                href="/about"
                 sx={{
                   display: "inline-flex",
                   alignItems: "center",

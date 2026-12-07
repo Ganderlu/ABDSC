@@ -75,7 +75,7 @@ export default function DigitalTracks() {
           <Reveal delay={0.1}>
             <PrimaryButton
               showArrow
-              href="#digital-academy"
+              href="/digital-tracks"
               sx={{ px: 3, py: 1.5, fontSize: 14, borderRadius: 14 }}
             >
               Explore All Tracks

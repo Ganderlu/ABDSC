@@ -33,7 +33,7 @@ const navLinks: NavItem[] = [
   { label: "How It Works", href: "/how-it-works", activeKey: "how" },
   { label: "Digital Tracks", href: "/digital-tracks", activeKey: "tracks" },
   { label: "Timeline", href: "/timeline", activeKey: "timeline" },
-  { label: "Partners", href: "/#partners", activeKey: "partners" },
+  { label: "Partners", href: "/partners", activeKey: "partners" },
   { label: "FAQ", href: "/faq", activeKey: "faq" },
 ];
 

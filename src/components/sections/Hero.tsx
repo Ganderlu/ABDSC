@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { Box, Stack, Typography } from "@mui/material";
 import {
   Building2,
@@ -12,7 +13,7 @@ import SectionContainer from "@/components/ui/SectionContainer";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import SecondaryButton from "@/components/ui/SecondaryButton";
 import Reveal from "@/components/ui/Reveal";
-import { heroStudentsImage } from "@/data/images";
+import { heroCarouselImages, heroStudentsImage } from "@/data/images";
 
 const heroIndicators = [
   { icon: Building2, label: "Secondary Schools" },
@@ -22,6 +23,15 @@ const heroIndicators = [
 ];
 
 export default function Hero() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % heroCarouselImages.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section id="home">
       <Box
@@ -37,12 +47,36 @@ export default function Hero() {
           sx={{
             position: "absolute",
             inset: 0,
-            opacity: 0.45,
-            background:
-              "radial-gradient(60% 60% at 85% 10%, rgba(18,184,232,0.22) 0%, transparent 60%), radial-gradient(45% 45% at 15% 100%, rgba(247,198,47,0.18) 0%, transparent 60%)",
             zIndex: 0,
+            "&::before": {
+              content: '""',
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(90deg, #03264A 0%, rgba(3,38,74,0.92) 34%, rgba(3,38,74,0.66) 60%, rgba(3,38,74,0.32) 100%)",
+            },
+            "&::after": {
+              content: '""',
+              position: "absolute",
+              inset: 0,
+              background:
+                "radial-gradient(60% 60% at 92% 12%, rgba(18,184,232,0.20) 0%, transparent 60%), radial-gradient(50% 50% at 8% 94%, rgba(247,198,47,0.18) 0%, transparent 62%)",
+            },
           }}
-        />
+        >
+          <Box
+            component="img"
+            src={heroStudentsImage}
+            alt="Nigerian secondary-school students using laptops"
+            sx={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center 30%",
+              display: { xs: "none", md: "block" },
+            }}
+          />
+        </Box>
         <Box
           sx={{
             position: "absolute",
@@ -162,13 +196,17 @@ export default function Hero() {
                   spacing={2}
                   sx={{ mb: 7 }}
                 >
-                  <PrimaryButton showArrow size="large" href="#register">
+                  <PrimaryButton
+                    showArrow
+                    size="large"
+                    href="/register-your-school"
+                  >
                     Register Your School
                   </PrimaryButton>
                   <SecondaryButton
                     transparent
                     size="large"
-                    href="#how-it-works"
+                    href="/how-it-works"
                     sx={{
                       borderColor: "rgba(255,255,255,0.4)",
                       color: "#fff",
@@ -259,10 +297,8 @@ export default function Hero() {
                   }}
                 >
                   <Box
-                    component="img"
-                    src={heroStudentsImage}
-                    alt="Nigerian secondary-school students using laptops"
                     sx={{
+                      position: "relative",
                       width: "100%",
                       height: {
                         xs: 380,
@@ -270,10 +306,27 @@ export default function Hero() {
                         md: 540,
                         lg: 600,
                       },
-                      objectFit: "cover",
-                      display: "block",
                     }}
-                  />
+                  >
+                    {heroCarouselImages.map((src, index) => (
+                      <Box
+                        key={src}
+                        component="img"
+                        src={src}
+                        alt={`Anambra school students — image ${index + 1}`}
+                        sx={{
+                          position: "absolute",
+                          inset: 0,
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                          display: "block",
+                          opacity: index === activeIndex ? 1 : 0,
+                          transition: "opacity 0.8s ease-in-out",
+                        }}
+                      />
+                    ))}
+                  </Box>
                   <Box
                     sx={{
                       position: "absolute",

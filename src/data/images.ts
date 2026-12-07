@@ -1,6 +1,12 @@
 export const heroStudentsImage =
   "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=1600&q=80";
 
+export const heroCarouselImages = [
+  "/st john.jpg",
+  "/igwe.jpg",
+  "/comprehensive.jpg",
+];
+
 export const aboutStudentImage =
   "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1400&q=80";
 

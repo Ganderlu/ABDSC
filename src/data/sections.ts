@@ -4,7 +4,7 @@ export const navLinks = [
   { label: "How It Works", href: "/how-it-works" },
   { label: "Digital Tracks", href: "/digital-tracks" },
   { label: "Timeline", href: "/timeline" },
-  { label: "Partners", href: "/#partners" },
+  { label: "Partners", href: "/partners" },
   { label: "FAQ", href: "/faq" },
 ];
 

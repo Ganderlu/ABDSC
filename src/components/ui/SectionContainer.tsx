@@ -15,16 +15,17 @@ export default function SectionContainer({
       sx={{
         maxWidth: {
           xs: "100%",
-          sm: 540,
-          md: 720,
-          lg: 960,
-          xl: 1200,
+          sm: 580,
+          md: 820,
+          lg: 1140,
+          xl: 1440,
         },
         width: "100%",
         mx: "auto",
         px: {
-          xs: 3,
-          md: 4,
+          xs: 2,
+          md: 3,
+          lg: 4,
         },
         py: {
           xs: 10,

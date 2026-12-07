@@ -68,7 +68,7 @@ export default function Roadmap() {
             <Reveal delay={0.18}>
               <Box
                 component="a"
-                href="#digital-tracks"
+                href="/digital-tracks"
                 sx={{
                   display: "inline-flex",
                   alignItems: "center",

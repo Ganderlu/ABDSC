@@ -34,15 +34,19 @@ export default function AudienceCards() {
             const Icon = icons[idx];
             const cta =
               idx === 0 ? (
-                <PrimaryButton showArrow fullWidth href="#register">
+                <PrimaryButton
+                  showArrow
+                  fullWidth
+                  href="/register-your-school"
+                >
                   Register Your School
                 </PrimaryButton>
               ) : idx === 1 ? (
-                <SecondaryButton showArrow fullWidth>
+                <SecondaryButton showArrow fullWidth href="/how-it-works">
                   Explore the Programme
                 </SecondaryButton>
               ) : (
-                <SecondaryButton showArrow fullWidth>
+                <SecondaryButton showArrow fullWidth href="/partners">
                   Become a Partner
                 </SecondaryButton>
               );

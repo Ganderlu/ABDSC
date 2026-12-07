@@ -39,10 +39,10 @@ export default function Footer() {
     >
       <Box
         sx={{
-          maxWidth: { xs: "100%", sm: 540, md: 720, lg: 960, xl: 1200 },
+          maxWidth: { xs: "100%", sm: 580, md: 820, lg: 1140, xl: 1440 },
           width: "100%",
           mx: "auto",
-          px: { xs: 3, md: 4 },
+          px: { xs: 2, md: 3, lg: 4 },
           pt: { xs: 8, md: 11 },
           pb: { xs: 4, md: 5 },
         }}
